@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>coffee 岛上客厅</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-defs" aria-hidden="true" focusable="false">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M4 10.5 12 4l8 6.5v8.5a1 1 0 0 1-1 1h-5v-5h-4v5H5a1 1 0 0 1-1-1z" />
+      </symbol>
+      <symbol id="icon-scene" viewBox="0 0 24 24">
+        <path d="M6 5v13" />
+        <path d="M6 14h10a3 3 0 0 1 3 3v1" />
+        <path d="M6 8h5a2 2 0 0 1 2 2v4" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path d="M5 5h14v15H5z" />
+        <path d="M8 3v4M16 3v4M5 9h14" />
+        <path d="m12 12 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.3l2-.3z" />
+      </symbol>
+      <symbol id="icon-activity" viewBox="0 0 24 24">
+        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z" />
+        <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+        <path d="M5 21a7 7 0 0 1 14 0" />
+      </symbol>
+      <symbol id="icon-scan" viewBox="0 0 24 24">
+        <path d="M7 4H4v3M17 4h3v3M20 17v3h-3M4 17v3h3" />
+        <path d="M8 12h8M12 8v8" />
+      </symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24">
+        <path d="M5 6h14v10H9l-4 4z" />
+        <path d="M9 11h.1M12 11h.1M15 11h.1" />
+      </symbol>
+      <symbol id="icon-takeaway" viewBox="0 0 24 24">
+        <path d="M7 8h10l-1 13H8z" />
+        <path d="M9 8V5h6v3M6 11h12" />
+      </symbol>
+      <symbol id="icon-study" viewBox="0 0 24 24">
+        <path d="M4 6h7a3 3 0 0 1 3 3v11H7a3 3 0 0 0-3 3z" />
+        <path d="M20 6h-6a3 3 0 0 0-3 3v11h6a3 3 0 0 1 3 3z" />
+      </symbol>
+      <symbol id="icon-group" viewBox="0 0 24 24">
+        <path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+        <path d="M3 21a5 5 0 0 1 10 0M11 21a5 5 0 0 1 10 0" />
+      </symbol>
+      <symbol id="icon-exhibit" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4z" />
+        <path d="m7 16 4-4 3 3 2-2 3 3" />
+        <path d="M8 9h.1" />
+      </symbol>
+      <symbol id="icon-social" viewBox="0 0 24 24">
+        <path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+        <path d="M5 20a7 7 0 0 1 14 0" />
+      </symbol>
+      <symbol id="icon-seat" viewBox="0 0 24 24">
+        <path d="M6 5v13" />
+        <path d="M6 14h10a3 3 0 0 1 3 3v1" />
+        <path d="M6 8h5a2 2 0 0 1 2 2v4" />
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z" />
+        <path d="M12 10h.1" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+        <path d="M12 7v6l4 2" />
+      </symbol>
+      <symbol id="icon-crown" viewBox="0 0 24 24">
+        <path d="M5 17h14l1-10-5 4-3-6-3 6-5-4z" />
+        <path d="M6 21h12" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M6 17h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v4.5z" />
+        <path d="M10 20h4" />
+      </symbol>
+      <symbol id="icon-add-time" viewBox="0 0 24 24">
+        <path d="M5 6h12v10H5z" />
+        <path d="M19 15v6M16 18h6M8 11h5" />
+      </symbol>
+      <symbol id="icon-recycle" viewBox="0 0 24 24">
+        <path d="m8 7 2-3 3 5H9" />
+        <path d="m16 7 4 7h-6" />
+        <path d="m8 17h8l-2 3" />
+      </symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24">
+        <path d="M20 4C11 4 5 8 5 16a4 4 0 0 0 4 4c8 0 11-8 11-16Z" />
+        <path d="M5 20c3-6 7-9 13-12" />
+      </symbol>
+      <symbol id="icon-store" viewBox="0 0 24 24">
+        <path d="M4 9h16l-1-5H5z" />
+        <path d="M5 9v11h14V9M9 20v-6h6v6" />
+      </symbol>
+      <symbol id="icon-home-solid" viewBox="0 0 24 24">
+        <path d="M3.4 10.2 12 3.2l8.6 7v9.2c0 .9-.7 1.6-1.6 1.6h-5.8v-5.5h-2.4V21H5c-.9 0-1.6-.7-1.6-1.6z" />
+      </symbol>
+      <symbol id="icon-scene-solid" viewBox="0 0 24 24">
+        <path d="M5 4h3v15H5zM8 12.5h8.2c2.1 0 3.8 1.7 3.8 3.8V19H8zM8 7h3.8c1.8 0 3.2 1.4 3.2 3.2v2.3H8z" />
+      </symbol>
+      <symbol id="icon-calendar-solid" viewBox="0 0 24 24">
+        <path d="M5 5h14v15H5zM8 3h2v5H8zM14 3h2v5h-2z" />
+      </symbol>
+      <symbol id="icon-activity-solid" viewBox="0 0 24 24">
+        <path d="m12 2.8 8.5 4.8v8.9L12 21.2l-8.5-4.7V7.6z" />
+      </symbol>
+      <symbol id="icon-user-solid" viewBox="0 0 24 24">
+        <path d="M12 12.5A4.7 4.7 0 1 0 12 3a4.7 4.7 0 0 0 0 9.5ZM4.4 21a7.6 7.6 0 0 1 15.2 0z" />
+      </symbol>
+      <symbol id="icon-scan-solid" viewBox="0 0 24 24">
+        <path d="M4 4h5v3H7v2H4zM15 4h5v5h-3V7h-2zM17 15h3v5h-5v-3h2zM4 15h3v2h2v3H4zM10.5 7h3v10h-3zM7 10.5h10v3H7z" />
+      </symbol>
+      <symbol id="icon-message-solid" viewBox="0 0 24 24">
+        <path d="M4.5 5.5h15v10.8H9.4L4.5 21z" />
+      </symbol>
+      <symbol id="icon-takeaway-solid" viewBox="0 0 24 24">
+        <path d="M7 8h10l-1.1 13H8.1zM9 4h6v4H9z" />
+      </symbol>
+      <symbol id="icon-study-solid" viewBox="0 0 24 24">
+        <path d="M4 5.5h7a4 4 0 0 1 4 4V21H7a3 3 0 0 0-3 3zM20 5.5h-6a4 4 0 0 0-4 4V21h7a3 3 0 0 1 3 3z" />
+      </symbol>
+      <symbol id="icon-group-solid" viewBox="0 0 24 24">
+        <path d="M8 11.6a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6ZM16 11.6a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6ZM2.8 21a5.2 5.2 0 0 1 10.4 0zM10.8 21a5.2 5.2 0 0 1 10.4 0z" />
+      </symbol>
+      <symbol id="icon-exhibit-solid" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4z" />
+      </symbol>
+      <symbol id="icon-social-solid" viewBox="0 0 24 24">
+        <path d="M8 11.6a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6ZM16 11.6a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6ZM4.5 21a7.5 7.5 0 0 1 15 0z" />
+      </symbol>
+      <symbol id="icon-seat-solid" viewBox="0 0 24 24">
+        <path d="M5 4h3v15H5zM8 12.5h8.2c2.1 0 3.8 1.7 3.8 3.8V19H8zM8 7h3.8c1.8 0 3.2 1.4 3.2 3.2v2.3H8z" />
+      </symbol>
+      <symbol id="icon-pin-solid" viewBox="0 0 24 24">
+        <path d="M12 21.5S19.8 15 19.8 9.8a7.8 7.8 0 0 0-15.6 0c0 5.2 7.8 11.7 7.8 11.7Z" />
+      </symbol>
+      <symbol id="icon-clock-solid" viewBox="0 0 24 24">
+        <path d="M12 21.5a9.5 9.5 0 1 0 0-19 9.5 9.5 0 0 0 0 19Z" />
+      </symbol>
+      <symbol id="icon-crown-solid" viewBox="0 0 24 24">
+        <path d="M5 17.5h14l1.2-11-5.3 4.1L12 4.2l-2.9 6.4-5.3-4.1zM6 19h12v2H6z" />
+      </symbol>
+      <symbol id="icon-bell-solid" viewBox="0 0 24 24">
+        <path d="M6 17h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v4.5zM10 19h4v2h-4z" />
+      </symbol>
+      <symbol id="icon-add-time-solid" viewBox="0 0 24 24">
+        <path d="M5 6h12v10H5zM18 15h3v2.5h2.5v3H21V23h-3v-2.5h-2.5v-3H18z" />
+      </symbol>
+      <symbol id="icon-recycle-solid" viewBox="0 0 24 24">
+        <path d="m8 7 2-3 3 5H9zM16 7l4 7h-6zM8 17h8l-2 3H7z" />
+      </symbol>
+      <symbol id="icon-leaf-solid" viewBox="0 0 24 24">
+        <path d="M20 4C11 4 5 8 5 16a4 4 0 0 0 4 4c8 0 11-8 11-16Z" />
+      </symbol>
+      <symbol id="icon-store-solid" viewBox="0 0 24 24">
+        <path d="M4 9h16l-1-5H5zM5 9v11h14V9z" />
+      </symbol>
+    </svg>
+
+    <div class="phone-shell">
+      <div class="status-bar">
+        <span>14:07</span>
+        <span class="status-icons">5G 82%</span>
+      </div>
+
+      <header class="topbar">
+        <div class="top-title">
+          <span>今日空间</span>
+          <small>18/20 可入座</small>
+        </div>
+        <div class="mini-actions" aria-label="小程序操作">
+          <button type="button" aria-label="扫码入座"><svg class="ui-icon"><use href="#icon-scan"></use></svg><em>扫码入座</em></button>
+          <button type="button" aria-label="外带"><svg class="ui-icon"><use href="#icon-takeaway"></use></svg><em>外带</em></button>
+          <button type="button" aria-label="消息"><svg class="ui-icon"><use href="#icon-message"></use></svg><em>消息</em></button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="view active" id="home" data-view="home">
+          <div class="store-panel v2-store">
+            <div>
+              <p class="kicker">coffee · island lounge 2.0</p>
+              <h1>先选空间，再点饮品</h1>
+              <p>把座位、时长和使用状态变成主商品，饮品成为空间订单里的加购项。</p>
+            </div>
+            <div class="bean-logo" aria-label="coffee logo">
+              <svg viewBox="0 0 48 64" role="img" aria-hidden="true">
+                <path class="bean-body" d="M27.9 2.4C39.8 5.3 46 17 44.1 32.5C42.2 48.2 32.9 62.4 19.2 60.9C7.1 59.5 2.4 47.3 4.1 32.5C5.8 17.7 14.7 -0.8 27.9 2.4Z" />
+                <path class="bean-cut" d="M28.7 9.6C25.1 18.3 25.6 25.8 29.6 32.7C33.3 39.1 33.6 46.4 29.4 56.2" />
+              </svg>
+            </div>
+          </div>
+
+          <section class="in-use-panel" id="homeSession"></section>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>空间使用流程</h2>
+              <span class="tiny-note">从入座到续时</span>
+            </div>
+            <div class="flow-steps" id="flowSteps"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>选择场景</h2>
+              <button class="text-action" type="button" data-go="scene">全部场景</button>
+            </div>
+            <div class="scene-preview" id="homeScenes"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>系统推荐空间</h2>
+              <button class="text-action" type="button" data-go="space">去预约</button>
+            </div>
+            <article class="recommend-card" id="recommendedSpace"></article>
+          </section>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>实时余量</h2>
+              <span class="tiny-note">今日空间状态</span>
+            </div>
+            <div class="metric-grid compact" id="homeMetrics"></div>
+          </section>
+        </section>
+
+        <section class="view" id="scene" data-view="scene">
+          <div class="page-hero compact">
+            <img src="assets/generated/scenario-menu.png" alt="场景化菜单" />
+            <div>
+              <p class="kicker">scene first</p>
+              <h2>我要干嘛</h2>
+              <p>场景只负责表达用户目的，系统会把目的转译成空间和时间段。</p>
+            </div>
+          </div>
+          <div class="scenario-list" id="scenarioList"></div>
+        </section>
+
+        <section class="view" id="space" data-view="space">
+          <div class="page-hero">
+            <img src="assets/generated/space-time-dashboard.png" alt="空间时长可视化" />
+            <div>
+              <p class="kicker">reserve · add-on · checkout</p>
+              <h2>预约空间</h2>
+              <p>先确认空间和时间，再把咖啡作为加购项加入同一张空间订单。</p>
+            </div>
+          </div>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>1 选择空间</h2>
+              <span class="tiny-note">去哪坐</span>
+            </div>
+            <div class="space-product-list" id="spaceProducts"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>2 选择时长</h2>
+              <span class="tiny-note">坐多久</span>
+            </div>
+            <div class="duration-list" id="durationOptions"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>3 加购饮品</h2>
+              <span class="tiny-note">可跳过</span>
+            </div>
+            <div class="drink-entry-list" id="drinkEntries"></div>
+          </section>
+
+          <section class="section checkout-section">
+            <div class="section-title">
+              <h2>4 确认结账</h2>
+              <span class="tiny-note">模拟支付</span>
+            </div>
+            <article class="checkout-card" id="checkoutSummary"></article>
+          </section>
+        </section>
+
+        <section class="view" id="activity" data-view="activity">
+          <div class="page-hero dark">
+            <img src="assets/generated/activity-timeline.png" alt="活动与展览日历" />
+            <div>
+              <p class="kicker">event planning</p>
+              <h2>周边活动</h2>
+              <p>用年度活动节奏，把周边、展览、市集和自习运营成校园生活入口。</p>
+            </div>
+          </div>
+          <div class="calendar-list" id="calendarList"></div>
+        </section>
+
+        <section class="view" id="profile" data-view="profile">
+          <div class="profile-head">
+            <div>
+              <div class="avatar-mark"></div>
+              <h2>空间身份卡</h2>
+              <p>不是折扣卡，是座位、活动、展览与社群身份</p>
+            </div>
+            <button class="qr-button" type="button" aria-label="会员码"><svg class="ui-icon"><use href="#icon-scan"></use></svg></button>
+          </div>
+
+          <img class="member-visual" src="assets/generated/membership-card.png" alt="空间身份会员卡" />
+
+          <div class="member-switch" id="memberSwitch">
+            <button class="active" type="button" data-plan="basic">基础会员 ¥99/年</button>
+            <button type="button" data-plan="pro">高级会员 ¥199/年</button>
+          </div>
+          <div class="member-card" id="memberCard"></div>
+
+          <section class="section">
+            <div class="section-title">
+              <h2>绿色积分</h2>
+              <span class="tiny-note">循环行为可视化</span>
+            </div>
+            <div class="green-panel">
+              <img src="assets/generated/green-cycle-points.png" alt="绿色积分循环行为" />
+              <div class="green-score">
+                <span>我的绿色积分</span>
+                <strong>86</strong>
+                <small>本月减少一次性杯 12 个</small>
+              </div>
+            </div>
+            <div class="green-list" id="greenList"></div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="主导航">
+        <button class="active" type="button" data-tab="home"><svg class="ui-icon"><use href="#icon-home"></use></svg>首页</button>
+        <button type="button" data-tab="scene"><svg class="ui-icon"><use href="#icon-scene"></use></svg>场景</button>
+        <button type="button" data-tab="space"><svg class="ui-icon"><use href="#icon-calendar"></use></svg>预约</button>
+        <button type="button" data-tab="activity"><svg class="ui-icon"><use href="#icon-activity"></use></svg>活动</button>
+        <button type="button" data-tab="profile"><svg class="ui-icon"><use href="#icon-user"></use></svg>我的</button>
+      </nav>
+    </div>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
